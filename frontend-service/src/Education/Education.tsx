@@ -1,149 +1,93 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { GraduationCap, Calendar, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
+import { GraduationCap, MapPin, Calendar } from "lucide-react";
 
 const education = [
   {
-    degree: "B.Tech in Computer Science & Engineering",
+    degree: "Bachelor of Technology – Computer Science & Engineering",
     institution: "Lovely Professional University",
-    location: "Punjab, India",
-    period: "2023 - 2027",
-    description: "Currently pursuing Bachelor's degree in Computer Science and Engineering, focusing on software development, algorithms, and modern technologies.",
-    achievements: [
-      "Maintaining strong academic performance",
-      "Learning full-stack development and system design",
-      "Participating in coding competitions and hackathons",
-    ],
-    status: "Ongoing",
+    location: "Phagwara, Punjab",
+    period: "Aug 2023 – Present",
+    grade: "CGPA: 8.32",
+    gradeLabel: "CGPA",
+    color: "border-indigo-500/40",
+    dotColor: "bg-indigo-400",
+    highlight: true,
   },
   {
-    degree: "12th Grade (Intermediate)",
+    degree: "Intermediate (ISC)",
     institution: "Sacred Heart Convent School",
-    location: "Chandausi, India",
-    period: "2022 - 2023",
-    description: "Completed higher secondary education with focus on science and mathematics, building foundation for engineering studies.",
-    achievements: [
-      "Achieved excellent academic results",
-      "Developed strong analytical and problem-solving skills",
-      "Participated in science exhibitions and competitions",
-    ],
-    status: "Completed",
+    location: "Chandausi, Uttar Pradesh",
+    period: "Apr 2022 – Mar 2023",
+    grade: "76.65%",
+    gradeLabel: "Percentage",
+    color: "border-violet-500/30",
+    dotColor: "bg-violet-400",
+    highlight: false,
   },
   {
-    degree: "10th Grade (Matriculation)",
+    degree: "Matriculation (ICSE)",
     institution: "Sacred Heart Convent School",
-    location: "Chandausi, India",
-    period: "2020 - 2021",
-    description: "Completed secondary education with comprehensive curriculum covering core subjects and extracurricular activities.",
-    achievements: [
-      "Excelled in core subjects including Mathematics and Science",
-      "Active participation in school events and activities",
-      "Developed foundation in logical thinking and communication",
-    ],
-    status: "Completed",
+    location: "Chandausi, Uttar Pradesh",
+    period: "Apr 2020 – Mar 2021",
+    grade: "86.60%",
+    gradeLabel: "Percentage",
+    color: "border-cyan-500/30",
+    dotColor: "bg-cyan-400",
+    highlight: false,
   },
 ];
 
 const Education = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section id="education" className="section-padding relative bg-background">
-      <div className="container-width">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-primary font-medium text-sm tracking-wider uppercase mb-4 block">
-            Academic Background
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            <span className="gradient-text">Education</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Building knowledge and skills through academic excellence and continuous learning
-          </p>
-        </motion.div>
+    <section id="education" className="py-28 md:py-36 relative bg-[#050505]">
+      <div className="container-width max-w-4xl mx-auto">
+        <div className="mb-16">
+          <span className="text-indigo-400 font-medium text-sm tracking-widest uppercase mb-4 block">Academic Background</span>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">Education</h2>
+          <p className="text-gray-400 max-w-2xl text-lg">Academic journey from school to university.</p>
+        </div>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="relative">
-            {/* Timeline Line */}
-            <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-border md:-translate-x-px" />
+        <div className="relative border-l border-white/10 ml-4 pl-8 space-y-8">
+          {education.map((edu, i) => (
+            <motion.div
+              key={edu.degree}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.45, delay: i * 0.08 }}
+              className="relative"
+            >
+              {/* Timeline dot */}
+              <div className={`absolute -left-[41px] top-6 w-5 h-5 rounded-full bg-[#050505] border-2 ${edu.color} flex items-center justify-center`}>
+                <div className={`w-1.5 h-1.5 rounded-full ${edu.dotColor}`} />
+              </div>
 
-            {education.map((edu, i) => (
-              <motion.div
-                key={edu.degree}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.2 }}
-                className={`relative flex items-start gap-8 mb-12 ${
-                  i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                }`}
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background -translate-x-1.5 md:-translate-x-2 z-10" />
-
-                {/* Content Card */}
-                <div
-                  className={`ml-8 md:ml-0 md:w-1/2 ${
-                    i % 2 === 0 ? "md:pr-12" : "md:pl-12"
-                  }`}
-                >
-                  <div className="glass-card rounded-2xl p-6 hover-lift">
-                    <div className="flex items-start justify-between gap-4 mb-4">
-                      <div>
-                        <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium mb-3 ${
-                          edu.status === "Ongoing"
-                            ? "bg-green-500/10 text-green-600"
-                            : "bg-primary/10 text-primary"
-                        }`}>
-                          {edu.status}
-                        </span>
-                        <h3 className="font-display text-xl font-bold">
-                          {edu.degree}
-                        </h3>
-                        <p className="text-primary font-medium">{edu.institution}</p>
-                      </div>
-                      <div className="p-3 rounded-xl bg-primary/10 text-primary">
-                        <GraduationCap size={20} />
-                      </div>
+              <div className={`bg-[#0a0a0a] border ${edu.color} rounded-2xl p-6 md:p-8 hover:border-opacity-70 transition-all`}>
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-3">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 bg-black border border-white/10 rounded-xl flex items-center justify-center shrink-0">
+                      <GraduationCap size={18} className="text-gray-400" />
                     </div>
-
-                    <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-4">
-                      <span className="flex items-center gap-1.5">
-                        <Calendar size={14} />
-                        {edu.period}
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <MapPin size={14} />
-                        {edu.location}
-                      </span>
+                    <div>
+                      <h3 className="text-white font-bold text-lg leading-tight">{edu.degree}</h3>
+                      <p className="text-gray-400 font-medium mt-0.5">{edu.institution}</p>
                     </div>
-
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
-                      {edu.description}
+                  </div>
+                  <div className="sm:text-right shrink-0">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/5 rounded-full text-xs text-gray-400 border border-white/5 mb-2">
+                      <Calendar size={10} /> {edu.period}
+                    </div>
+                    <p className={`text-sm font-semibold ${edu.highlight ? 'text-indigo-400' : 'text-gray-300'}`}>
+                      {edu.grade}
                     </p>
-
-                    <ul className="space-y-2">
-                      {edu.achievements.map((achievement, j) => (
-                        <li
-                          key={j}
-                          className="flex items-start gap-2 text-sm text-muted-foreground"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
-                          {achievement}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+                <div className="flex items-center gap-1.5 text-sm text-gray-500 ml-14">
+                  <MapPin size={12} /> {edu.location}
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

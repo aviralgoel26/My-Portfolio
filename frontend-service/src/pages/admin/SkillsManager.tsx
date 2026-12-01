@@ -20,7 +20,7 @@ const SkillsManager = () => {
         featured: false
     });
 
-    const formCategories = ["Languages", "Web Technologies", "Frameworks & Backend", "Databases & Caching", "DevOps & Cloud", "Core CS & Tools", "Other"];
+    const formCategories = ["Programming Languages", "Web Technologies", "Frameworks & Backend", "Databases & Caching", "DevOps & Cloud", "Core Computer Science & Tools", "Languages", "Core CS & Tools", "Other"];
 
     const fetchSkills = async () => {
         try {

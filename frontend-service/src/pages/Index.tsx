@@ -1,18 +1,22 @@
 import { useEffect } from "react";
 import api from "../api/axiosInstance";
-import Navbar from "../components/public/Navbar";
+import Navbar from "../components/Navbar";
 import Hero from "../components/public/Hero";
+import About from "../About/About";
 import Projects from "../components/public/Projects";
 import Skills from "../components/public/Skills";
 import Experience from "../components/public/Experience";
+import Education from "../Education/Education";
+import Certifications from "../Experience/Certifications";
+import Achievements from "../components/public/Achievements";
 import Contact from "../components/public/Contact";
+import Footer from "../components/Footer";
 
 const Index = () => {
-  // Fire page view analytics event on load
   useEffect(() => {
     const trackPageView = async () => {
       try {
-        await api.get('/content/projects'); // the controller tracks PAGE_VIEWED internally
+        await api.get('/content/projects');
       } catch (e) {
         // silently fail tracking
       }
@@ -25,15 +29,16 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
+        <About />
         <Projects />
         <Skills />
         <Experience />
+        <Education />
+        <Certifications />
+        <Achievements />
         <Contact />
       </main>
-      
-      <footer className="py-8 text-center text-gray-500 border-t border-white/10 text-sm">
-        <p>&copy; {new Date().getFullYear()} Microservices Portfolio. Built with Spring Boot & React.</p>
-      </footer>
+      <Footer />
     </div>
   );
 };

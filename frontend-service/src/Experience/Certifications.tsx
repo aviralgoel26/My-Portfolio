@@ -1,154 +1,77 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { Award, GraduationCap, ExternalLink } from "lucide-react";
+import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 
 const certifications = [
   {
     title: "Social Networks",
-    issuer: "IIT Madras",
+    issuer: "NPTEL – IIT Madras",
+    date: "November 2025",
     icon: "🎓",
-    description: "Understanding network structures and social graph analysis",
-    link: "https://drive.google.com/file/d/1s_j6xc2k8BP8XNJTRzL6m_PB36gc83m6/view",
+    description: "Network analysis, graph theory, and social network modeling concepts.",
+    link: "",
   },
   {
     title: "Introduction to Hardware and Operating Systems",
     issuer: "IBM",
+    date: "December 2024",
     icon: "💻",
-    description: "Computer architecture and OS fundamentals",
-    link: "https://drive.google.com/file/d/1k8gEVs025VHsfv2ZP1pipeh7e0RvZLE5/view"
+    description: "Computer architecture, hardware fundamentals, and OS concepts.",
+    link: "https://drive.google.com/file/d/1k8gEVs025VHsfv2ZP1pipeh7e0RvZLE5/view",
   },
   {
-    title: "The Bits and Bytes of Computer Networking",
+    title: "The Bits & Bytes of Computer Networking",
     issuer: "Google",
+    date: "October 2024",
     icon: "🌐",
-    description: "Network protocols and infrastructure",
-    link: "https://drive.google.com/file/d/1J0x7wmgnbYKxubBLYQZkpkV7zcMR9-sW/view"
-  },
-];
-
-const leadership = [
-  {
-    title: "Chief Financial Officer",
-    organization: "College Club",
-    description:
-      "Managed finances and budgeting for club activities, demonstrating fiscal responsibility and strategic planning.",
-  },
-  {
-    title: "Tech Training Lead",
-    organization: "Community Initiative",
-    description:
-      "Conducted programming workshops and mentored students in software development fundamentals.",
+    description: "Network protocols, TCP/IP, DNS, and internet infrastructure.",
+    link: "https://drive.google.com/file/d/1J0x7wmgnbYKxubBLYQZkpkV7zcMR9-sW/view",
   },
 ];
 
 const Certifications = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section id="certifications" className="section-padding relative">
-      <div className="container-width">
-        <div className="grid lg:grid-cols-2 gap-16">
-          {/* Certifications */}
-          <motion.div
-            ref={ref}
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center gap-3 mb-8">
-              <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                <Award size={24} />
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold">
-                Certifications
-              </h2>
-            </div>
-
-            <div className="space-y-4">
-              {certifications.map((cert, i) => (
-  <motion.div
-    key={cert.title}
-    initial={{ opacity: 0, y: 20 }}
-    animate={isInView ? { opacity: 1, y: 0 } : {}}
-    transition={{ duration: 0.4, delay: i * 0.1 }}
-    className="group glass-card rounded-xl p-5 hover-lift"
-  >
-    <div className="flex items-start gap-4">
-      <span className="text-3xl">{cert.icon}</span>
-
-      <div className="flex-1">
-        <div className="flex items-start justify-between">
-          <div>
-            <h3 className="font-display font-semibold text-lg group-hover:text-primary transition-colors">
-              {cert.title}
-            </h3>
-            <p className="text-primary/80 text-sm font-medium">
-              {cert.issuer}
-            </p>
-          </div>
-
-          {/* ✅ CLICKABLE ICON ONLY */}
-          <a
-            href={cert.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1"
-          >
-            <ExternalLink
-              size={16}
-              className="text-muted-foreground hover:text-primary transition-colors cursor-pointer"
-            />
-          </a>
+    <section id="certifications" className="py-28 md:py-36 relative">
+      <div className="container-width max-w-4xl mx-auto">
+        <div className="mb-16">
+          <span className="text-indigo-400 font-medium text-sm tracking-widest uppercase mb-4 block">Credentials</span>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">Certifications</h2>
+          <p className="text-gray-400 max-w-2xl text-lg">Professional certifications from leading institutions.</p>
         </div>
 
-        <p className="text-muted-foreground text-sm mt-2">
-          {cert.description}
-        </p>
-      </div>
-    </div>
-  </motion.div>
-))}
-            </div>
-          </motion.div>
-
-          {/* Leadership */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="flex items-center gap-3 mb-8">
-              <div className="p-2 rounded-lg bg-accent/10 text-accent">
-                <GraduationCap size={24} />
+        <div className="space-y-4">
+          {certifications.map((cert, i) => (
+            <motion.div
+              key={cert.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.45, delay: i * 0.08 }}
+              className="group bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 hover:border-white/10 transition-all flex items-start gap-5"
+            >
+              <span className="text-3xl shrink-0">{cert.icon}</span>
+              <div className="flex-1">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="text-white font-semibold text-lg leading-tight group-hover:text-indigo-300 transition-colors">
+                      {cert.title}
+                    </h3>
+                    <p className="text-indigo-400 text-sm font-medium mt-0.5">{cert.issuer}</p>
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="text-xs text-gray-500 bg-white/5 border border-white/5 px-3 py-1 rounded-full whitespace-nowrap">
+                      {cert.date}
+                    </span>
+                    {cert.link && (
+                      <a href={cert.link} target="_blank" rel="noopener noreferrer" aria-label="View certificate">
+                        <ExternalLink size={15} className="text-gray-500 hover:text-indigo-400 transition-colors" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <p className="text-gray-500 text-sm mt-2">{cert.description}</p>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold">
-                Leadership
-              </h2>
-            </div>
-
-            <div className="space-y-4">
-              {leadership.map((item, i) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
-                  className="glass-card rounded-xl p-5 hover-lift"
-                >
-                  <h3 className="font-display font-semibold text-lg mb-1">
-                    {item.title}
-                  </h3>
-                  <p className="text-accent text-sm font-medium mb-3">
-                    {item.organization}
-                  </p>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {item.description}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

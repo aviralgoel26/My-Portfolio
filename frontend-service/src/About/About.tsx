@@ -1,42 +1,52 @@
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { Code2, Cloud, Lightbulb, Rocket } from "lucide-react";
+import { Server, Cloud, Code2, Layers } from "lucide-react";
 
 const highlights = [
-  { icon: Code2, label: "Java & Backend Expert" },
-  { icon: Cloud, label: "Cloud & DevOps" },
-  { icon: Lightbulb, label: "Problem Solver" },
-  { icon: Rocket, label: "System Builder" },
+  { icon: Code2, label: "Java & Spring Boot", color: "text-orange-400", bg: "bg-orange-400/10" },
+  { icon: Server, label: "Backend & REST APIs", color: "text-indigo-400", bg: "bg-indigo-400/10" },
+  { icon: Cloud, label: "Docker & Kubernetes", color: "text-cyan-400", bg: "bg-cyan-400/10" },
+  { icon: Layers, label: "Microservices Design", color: "text-violet-400", bg: "bg-violet-400/10" },
 ];
 
 const About = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section id="about" className="section-padding relative">
-      <div className="container-width">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Image / Visual */}
+    <section id="about" className="py-28 md:py-36 relative">
+      <div className="container-width max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+          {/* Visual panel */}
           <motion.div
-            ref={ref}
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.5 }}
             className="relative"
           >
-            <div className="relative aspect-square max-w-md mx-auto lg:mx-0">
-              {/* Decorative elements */}
-              <div className="absolute inset-0 bg-gradient-primary rounded-3xl rotate-6 opacity-20" />
-              <div className="absolute inset-0 glass-card rounded-3xl overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10" />
-                <div className="h-full flex items-center justify-center">
-                  <div className="text-center p-8">
-                    <img src="/profile-photo.png" alt="Aviral Goel" className="w-72 h-72 mx-auto mb-6 rounded-full object-cover" />
-                    <h3 className="font-display text-2xl font-bold mb-2">Aviral Goel</h3>
-                    <p className="text-muted-foreground">Software Engineer</p>
-                  </div>
+            <div className="relative aspect-square max-w-sm mx-auto lg:mx-0 rounded-3xl overflow-hidden bg-[#0a0a0a] border border-white/10">
+              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-violet-500/5" />
+              <div className="h-full flex flex-col items-center justify-center p-10 text-center">
+                <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-indigo-500/30 mb-6 bg-[#111]">
+                  <img
+                    src="/profile-photo.png"
+                    alt="Aviral Goel"
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).style.display = 'none';
+                    }}
+                  />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-1">Aviral Goel</h3>
+                <p className="text-gray-400 text-sm mb-6">CSE @ Lovely Professional University</p>
+                <div className="w-full space-y-2.5">
+                  {[
+                    { label: "CGPA", value: "8.32 / 10" },
+                    { label: "Problems Solved", value: "600+" },
+                    { label: "HackerRank Java", value: "5 ★" },
+                  ].map((stat) => (
+                    <div key={stat.label} className="flex justify-between text-sm px-3 py-2 bg-white/5 rounded-lg">
+                      <span className="text-gray-500">{stat.label}</span>
+                      <span className="text-white font-medium">{stat.value}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -44,50 +54,50 @@ const About = () => {
 
           {/* Content */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <span className="text-primary font-medium text-sm tracking-wider uppercase mb-4 block">
+            <span className="text-indigo-400 font-medium text-sm tracking-widest uppercase mb-4 block">
               About Me
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-              Passionate about building{" "}
-              <span className="gradient-text">impactful software</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6 leading-tight">
+              Building backend systems that{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-violet-400">
+                actually work in production
+              </span>
             </h2>
-            <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
+            <div className="space-y-4 text-gray-400 leading-relaxed">
               <p>
-                I'm a dedicated software developer with a strong foundation in Java 
-                and backend development. I thrive on solving complex problems and 
-                building systems that scale.
+                I'm a Computer Science and Engineering student at Lovely Professional University with a strong 
+                interest in backend development and software engineering. I focus on building real applications 
+                rather than just learning concepts — from REST APIs to containerized microservices.
               </p>
               <p>
-                With hands-on experience in cloud technologies (AWS), DevOps practices, 
-                and modern frontend frameworks, I bring a full-stack perspective to 
-                every project. My approach combines clean code principles with 
-                practical problem-solving.
+                My hands-on experience covers Spring Boot backends, MySQL and MongoDB databases, Redis caching,
+                and distributed systems design. I've worked with Docker, Kubernetes, Jenkins CI/CD, and 
+                monitoring tools like Prometheus and Grafana in real project contexts.
               </p>
               <p>
-                When I'm not coding, I'm deepening my understanding of data structures, 
-                algorithms, and system design to build better, more efficient solutions.
+                I enjoy solving real-world engineering problems, and I continuously learn by building — 
+                not just reading. Every project I take on is an opportunity to implement something new 
+                and understand it deeply.
               </p>
             </div>
 
             {/* Highlights */}
-            <div className="grid grid-cols-2 gap-4 mt-8">
-              {highlights.map((item, i) => (
-                <motion.div
+            <div className="grid grid-cols-2 gap-3 mt-8">
+              {highlights.map((item) => (
+                <div
                   key={item.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.4 + i * 0.1 }}
-                  className="flex items-center gap-3 p-4 rounded-xl glass-card hover-lift"
+                  className="flex items-center gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/5 hover:border-white/10 transition-colors"
                 >
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                    <item.icon size={20} />
+                  <div className={`p-2 rounded-lg ${item.bg}`}>
+                    <item.icon size={18} className={item.color} />
                   </div>
-                  <span className="font-medium text-sm">{item.label}</span>
-                </motion.div>
+                  <span className="font-medium text-sm text-gray-300">{item.label}</span>
+                </div>
               ))}
             </div>
           </motion.div>
