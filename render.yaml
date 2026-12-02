@@ -24,9 +24,9 @@ services:
         value: prod
       - key: JAVA_TOOL_OPTIONS
         value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
-      # Update if Render assigns a suffixed hostname to eureka-server
+      # Set to your actual eureka-server URL: https://<your-eureka-service>.onrender.com/eureka
       - key: EUREKA_SERVER_URL
-        value: https://eureka-server.onrender.com/eureka
+        sync: false
       - key: JWT_SECRET
         sync: false
       - key: REDIS_HOST
@@ -51,7 +51,7 @@ services:
       - key: JAVA_TOOL_OPTIONS
         value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
       - key: EUREKA_SERVER_URL
-        value: https://eureka-server.onrender.com/eureka
+        sync: false
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
@@ -76,7 +76,7 @@ services:
       - key: JAVA_TOOL_OPTIONS
         value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
       - key: EUREKA_SERVER_URL
-        value: https://eureka-server.onrender.com/eureka
+        sync: false
       - key: MONGO_URI
         sync: false
 
@@ -93,7 +93,7 @@ services:
       - key: JAVA_TOOL_OPTIONS
         value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
       - key: EUREKA_SERVER_URL
-        value: https://eureka-server.onrender.com/eureka
+        sync: false
       - key: MONGO_URI
         sync: false
       - key: CLOUDINARY_CLOUD_NAME
@@ -116,7 +116,7 @@ services:
       - key: JAVA_TOOL_OPTIONS
         value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
       - key: EUREKA_SERVER_URL
-        value: https://eureka-server.onrender.com/eureka
+        sync: false
       - key: MONGO_URI
         sync: false
       - key: SMTP_HOST
@@ -143,6 +143,6 @@ services:
       - key: JAVA_TOOL_OPTIONS
         value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
       - key: EUREKA_SERVER_URL
-        value: https://eureka-server.onrender.com/eureka
+        sync: false
       - key: MONGO_URI
         sync: false

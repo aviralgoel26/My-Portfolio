@@ -25,6 +25,9 @@ eureka:
     lease-expiration-duration-in-seconds: 30
 
 management:
+  health:
+    mail:
+      enabled: false
   endpoints:
     web:
       exposure:

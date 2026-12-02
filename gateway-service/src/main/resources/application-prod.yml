@@ -24,3 +24,8 @@ logging:
     root: INFO
     org.springframework.cloud.gateway: INFO
     com.portfolio.gateway: INFO
+
+management:
+  health:
+    redis:
+      enabled: false
