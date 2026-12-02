@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # ===================================================
   # Core Infrastructure Services
@@ -31,9 +29,12 @@ services:
     environment:
       - SPRING_PROFILES_ACTIVE=prod
       - EUREKA_SERVER_URL=http://eureka-server:8761/eureka
+      - EUREKA_PREFER_IP=true
+      - EUREKA_NON_SECURE_PORT_ENABLED=true
+      - EUREKA_SECURE_PORT_ENABLED=false
       - JWT_SECRET=${JWT_SECRET}
       - REDIS_HOST=${REDIS_HOST}
-      - REDIS_PORT=${REDIS_PORT:6379}
+      - REDIS_PORT=${REDIS_PORT:-6379}
       - REDIS_PASSWORD=${REDIS_PASSWORD}
       - FRONTEND_URL=${FRONTEND_URL}
     networks:
@@ -52,6 +53,9 @@ services:
     environment:
       - SPRING_PROFILES_ACTIVE=prod
       - EUREKA_SERVER_URL=http://eureka-server:8761/eureka
+      - EUREKA_PREFER_IP=true
+      - EUREKA_NON_SECURE_PORT_ENABLED=true
+      - EUREKA_SECURE_PORT_ENABLED=false
       - MONGO_URI=${MONGO_URI}
       - JWT_SECRET=${JWT_SECRET}
       - ADMIN_USERNAME=${ADMIN_USERNAME}
@@ -70,6 +74,9 @@ services:
     environment:
       - SPRING_PROFILES_ACTIVE=prod
       - EUREKA_SERVER_URL=http://eureka-server:8761/eureka
+      - EUREKA_PREFER_IP=true
+      - EUREKA_NON_SECURE_PORT_ENABLED=true
+      - EUREKA_SECURE_PORT_ENABLED=false
       - MONGO_URI=${MONGO_URI}
       - APP_FEATURES_KAFKA_ENABLED=${APP_FEATURES_KAFKA_ENABLED:-false}
     networks:
@@ -85,6 +92,9 @@ services:
     environment:
       - SPRING_PROFILES_ACTIVE=prod
       - EUREKA_SERVER_URL=http://eureka-server:8761/eureka
+      - EUREKA_PREFER_IP=true
+      - EUREKA_NON_SECURE_PORT_ENABLED=true
+      - EUREKA_SECURE_PORT_ENABLED=false
       - MONGO_URI=${MONGO_URI}
       - CLOUDINARY_CLOUD_NAME=${CLOUDINARY_CLOUD_NAME}
       - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY}
@@ -102,6 +112,9 @@ services:
     environment:
       - SPRING_PROFILES_ACTIVE=prod
       - EUREKA_SERVER_URL=http://eureka-server:8761/eureka
+      - EUREKA_PREFER_IP=true
+      - EUREKA_NON_SECURE_PORT_ENABLED=true
+      - EUREKA_SECURE_PORT_ENABLED=false
       - MONGO_URI=${MONGO_URI}
       - APP_FEATURES_KAFKA_ENABLED=${APP_FEATURES_KAFKA_ENABLED:-false}
       - SMTP_HOST=${SMTP_HOST}
@@ -122,6 +135,9 @@ services:
     environment:
       - SPRING_PROFILES_ACTIVE=prod
       - EUREKA_SERVER_URL=http://eureka-server:8761/eureka
+      - EUREKA_PREFER_IP=true
+      - EUREKA_NON_SECURE_PORT_ENABLED=true
+      - EUREKA_SECURE_PORT_ENABLED=false
       - MONGO_URI=${MONGO_URI}
       - APP_FEATURES_KAFKA_ENABLED=${APP_FEATURES_KAFKA_ENABLED:-false}
     networks:

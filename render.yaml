@@ -5,9 +5,12 @@ services:
     dockerContext: ./eureka-server
     dockerfilePath: ./eureka-server/Dockerfile
     plan: free
+    healthCheckPath: /actuator/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
 
   - type: web
     name: gateway-service
@@ -15,9 +18,13 @@ services:
     dockerContext: ./gateway-service
     dockerfilePath: ./gateway-service/Dockerfile
     plan: free
+    healthCheckPath: /actuator/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
+      # Update if Render assigns a suffixed hostname to eureka-server
       - key: EUREKA_SERVER_URL
         value: https://eureka-server.onrender.com/eureka
       - key: JWT_SECRET
@@ -37,9 +44,12 @@ services:
     dockerContext: ./auth-service
     dockerfilePath: ./auth-service/Dockerfile
     plan: free
+    healthCheckPath: /actuator/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
       - key: EUREKA_SERVER_URL
         value: https://eureka-server.onrender.com/eureka
       - key: MONGO_URI
@@ -59,9 +69,12 @@ services:
     dockerContext: ./profile-content-service
     dockerfilePath: ./profile-content-service/Dockerfile
     plan: free
+    healthCheckPath: /actuator/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
       - key: EUREKA_SERVER_URL
         value: https://eureka-server.onrender.com/eureka
       - key: MONGO_URI
@@ -73,9 +86,12 @@ services:
     dockerContext: ./media-service
     dockerfilePath: ./media-service/Dockerfile
     plan: free
+    healthCheckPath: /actuator/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
       - key: EUREKA_SERVER_URL
         value: https://eureka-server.onrender.com/eureka
       - key: MONGO_URI
@@ -93,9 +109,12 @@ services:
     dockerContext: ./notification-service
     dockerfilePath: ./notification-service/Dockerfile
     plan: free
+    healthCheckPath: /actuator/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
       - key: EUREKA_SERVER_URL
         value: https://eureka-server.onrender.com/eureka
       - key: MONGO_URI
@@ -117,9 +136,12 @@ services:
     dockerContext: ./analytics-service
     dockerfilePath: ./analytics-service/Dockerfile
     plan: free
+    healthCheckPath: /actuator/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m
       - key: EUREKA_SERVER_URL
         value: https://eureka-server.onrender.com/eureka
       - key: MONGO_URI

@@ -14,6 +14,12 @@ spring:
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
 
 eureka:
+  instance:
+    hostname: ${RENDER_EXTERNAL_HOSTNAME:localhost}
+    prefer-ip-address: ${EUREKA_PREFER_IP:false}
+    non-secure-port-enabled: ${EUREKA_NON_SECURE_PORT_ENABLED:false}
+    secure-port-enabled: ${EUREKA_SECURE_PORT_ENABLED:true}
+    secure-port: ${EUREKA_SECURE_PORT:443}
   client:
     service-url:
       defaultZone: ${EUREKA_SERVER_URL}
